@@ -13,7 +13,10 @@ _cache = {}
 
 
 def features(p, idle=None):
-    days_left = max((p.expo.date - timezone.localdate()).days, -30)
+    if p.expo is None or p.expo.date is None:
+        days_left = -30          # or 0, or skip this project
+    else:
+        days_left = max((p.expo.date - timezone.localdate()).days, -30)
     idle = (timezone.now() - p.updated).days if idle is None else idle
     return [KEYS.index(p.stage), days_left, idle, min(p.notes.count(), 10), p.group.student_count]
 
