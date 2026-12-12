@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}Analysis{% endblock %}{% block content %}
+<div class="head"><div><h1>Analysis</h1><p class="muted">School-wise project progress{% if expo %} for {{ expo.title }}{% endif %}.</p></div>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="btn ghost sm" href="{% url 'expos' %}">All expos</a><a class="btn sm" href="{% url 'analysis_export' %}?expo={{ expo.pk }}">Download CSV</a></div></div>
+<form method="get" class="filters" style="max-width:480px"><select name="expo" onchange="this.form.submit()" aria-label="Expo">{% for e in expos %}<option value="{{ e.pk }}" {% if e == expo %}selected{% endif %}>{{ e.title }}</option>{% endfor %}</select>
+<select name="staff" onchange="this.form.submit()" aria-label="Staff"><option value="">All staff</option>{% for u in staff_list %}<option value="{{ u.pk }}" {% if f.staff == u.pk|stringformat:"s" %}selected{% endif %}>{{ u.get_full_name|default:u.username }}</option>{% endfor %}</select></form>
+<div class="kpis"><div class="card kpi">{% include '_ring.html' with v=tot.avg cls='sm' %}<span><b>Average</b><br><span class="muted">completion</span></span></div>
+<div class="card stat"><b>{{ rows|length }}</b><span>Schools</span></div><div class="card stat"><b>{{ tot.teams }}</b><span>Teams</span></div><div class="card stat"><b>{{ tot.students }}</b><span>Students</span></div></div>
+<div class="two sec"><section class="card"><h2>Teams by step</h2>{% for s in tot.stages %}<div class="metric"><span>{{ s.label }}</span><b>{{ s.n }}</b></div><div class="track" style="margin:0"><i class="s-{{ s.key }}" style="width:{{ s.pct }}%"></i></div>{% endfor %}</section>
+<section class="card"><h2>Robotics kits</h2>{% for k in tot.kits %}<div class="metric"><span>{{ k.label }}</span><b>{{ k.n }}</b></div><div class="bar"><i style="width:{{ k.pct }}%"></i></div>{% endfor %}</section></div>
+<h2 class="sec">School-wise details</h2>
+<div class="tablewrap"><table><thead><tr><th>School</th><th>Staff</th><th>Teams</th><th>Students</th>{% for k, l in stages %}<th>{{ l }}</th>{% endfor %}<th>Kit not ordered</th><th>Kit ordered</th><th>Kit received</th><th>Avg %</th></tr></thead>
+<tbody>{% for r in rows %}<tr><td><a href="{% url 'school' r.school.pk %}">{{ r.school.name }}</a></td><td>{{ r.school.staff.get_full_name|default:r.school.staff.username|default:"—" }}</td><td>{{ r.teams }}</td><td>{{ r.students }}</td>
+<td>{{ r.stages.registered }}</td><td>{{ r.stages.idea }}</td><td>{{ r.stages.list }}</td><td>{{ r.stages.ordered }}</td><td>{{ r.stages.completed }}</td><td>{{ r.kits.not_ordered }}</td><td>{{ r.kits.ordered }}</td><td>{{ r.kits.received }}</td><td><b>{{ r.avg }}%</b></td></tr>
+{% empty %}<tr><td colspan="13" style="text-align:left">No schools to show.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

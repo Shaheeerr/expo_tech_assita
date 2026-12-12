@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% load static %}{% block title %}Log in{% endblock %}
+{% block content %}<div class="login card"><img src="{% static 'img/logo.png' %}" alt="Tech Assista" style="width:100%;max-width:260px;margin-bottom:1rem">
+<h1>Expo tracker</h1><p class="muted">Log in to see your groups and expo progress.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}{% if form.errors %}<p class="risk high">Username or password is incorrect.</p>{% endif %}<button class="btn">Log in</button></form></div>{% endblock %}

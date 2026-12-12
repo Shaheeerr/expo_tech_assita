@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}Schools{% endblock %}{% block content %}
+<div class="head"><h1>Schools</h1></div><div class="list">{% for s in schools %}<a class="row" href="{% url 'school' s.pk %}"><b>{{ s.name }}</b><span class="muted meta">{{ s.city }}</span><span class="tag">{{ s.g }} group{{ s.g|pluralize }}</span></a>{% empty %}<p class="muted">No schools yet.</p>{% endfor %}</div>{% endblock %}

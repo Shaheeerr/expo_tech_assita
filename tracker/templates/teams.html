@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}Teams{% endblock %}{% block content %}
+<div class="head"><div><h1>Teams</h1><p class="muted">{{ expo.title|default:"No expo yet" }} · {{ rows|length }} team{{ rows|length|pluralize }}</p></div><a class="btn grad" href="{% url 'team_create' %}">+ New team</a></div>
+<form method="get" class="filters"><input type="search" name="q" value="{{ f.q }}" placeholder="Search team, project, student" aria-label="Search">
+<select name="expo" onchange="this.form.submit()" aria-label="Expo">{% for e in expos %}<option value="{{ e.pk }}" {% if e == expo %}selected{% endif %}>{{ e.title }}</option>{% endfor %}</select>
+<select name="school" onchange="this.form.submit()" aria-label="School"><option value="">All schools</option>{% for s in schools %}<option value="{{ s.pk }}" {% if f.school == s.pk|stringformat:"s" %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select>
+<select name="stage" onchange="this.form.submit()" aria-label="Step"><option value="">All steps</option>{% for k, l in stages %}<option value="{{ k }}" {% if f.stage == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+<select name="kit" onchange="this.form.submit()" aria-label="Kit"><option value="">Any kit status</option>{% for k, l in kits %}<option value="{{ k }}" {% if f.kit == k %}selected{% endif %}>Kit: {{ l }}</option>{% endfor %}</select></form>
+<div class="list">{% for p in rows %}<a class="row" href="{% url 'entry' p.pk %}"><span><b>{{ p.group.name }}</b> <span class="muted">· {{ p.group.school }}</span><br><span class="muted">{{ p.project_title|default:"Project name not set" }}</span></span>
+<span><span class="tag s-{{ p.stage }}">{{ p.get_stage_display }}</span> <span class="tag kit-{{ p.kit_status }}">Kit: {{ p.get_kit_status_display }}</span></span><b>{{ p.percent }}%</b>
+<span class="bar meta"><i style="width:{{ p.percent }}%"></i></span></a>{% empty %}<p class="muted">No teams match. Try clearing the filters or add a new team.</p>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}Report{% endblock %}{% block content %}
+<div class="head"><div><h1>Progress report</h1><p class="muted">How many teams reached each step, by school.</p></div>
+<form method="get"><select name="expo" onchange="this.form.submit()" aria-label="Expo">{% for e in expos %}<option value="{{ e.pk }}" {% if e == expo %}selected{% endif %}>{{ e.title }}</option>{% endfor %}</select></form></div>
+{% for b in blocks %}<section style="margin-bottom:2rem"><div class="head" style="margin-bottom:1rem"><h2>Staff: {{ b.name }}</h2><button class="btn" type="button" onclick="copyReport(this,'t{{ forloop.counter }}')">Copy report</button></div>
+<textarea id="t{{ forloop.counter }}" hidden>{{ b.text }}</textarea>
+<div class="grid">{% for r in b.rows %}<div class="card"><h3>{{ r.school.name }}</h3><p class="muted" style="margin-bottom:.6rem">{{ r.teams }} team{{ r.teams|pluralize }}</p>{% for m in r.metrics %}<div class="metric"><span>{{ m.label }}</span><b>{{ m.n }}</b></div><div class="bar"><i style="width:{{ m.pct }}%"></i></div>{% endfor %}<p style="margin-top:.9rem"><a href="{% url 'school_update' r.school.pk %}">Update teams</a></p></div>{% endfor %}</div></section>
+{% empty %}<p class="muted">No schools yet.</p>{% endfor %}
+<script>function copyReport(b,id){navigator.clipboard.writeText(document.getElementById(id).value).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy report'},1500)})}</script>{% endblock %}

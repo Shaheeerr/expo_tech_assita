@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Update teams{% endblock %}{% block content %}
+<div class="head"><div><h1>Update teams</h1><p class="muted">{{ school.name }} · {{ expo.title }}</p></div></div>
+<form method="post">{% csrf_token %}<div class="list">{% for p in parts %}<div class="row" style="grid-template-columns:1fr minmax(150px,260px)"><b>{{ p.group.name }}</b><select name="s{{ p.pk }}" aria-label="Step for {{ p.group.name }}">{% for k, l in stages %}<option value="{{ k }}" {% if k == p.stage %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>{% empty %}<p class="muted">No teams in this school yet.</p>{% endfor %}</div>
+<p style="margin-top:1rem"><button class="btn">Save all</button></p></form>{% endblock %}

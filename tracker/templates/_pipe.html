@@ -1,0 +1,2 @@
+<div class="track" role="img" aria-label="Group progress">{% for s in pipe %}<i class="s-{{ s.key }}" style="width:{{ s.pct }}%"></i>{% endfor %}</div>
+<div class="legend">{% for s in pipe %}<span class="s-{{ s.key }}"><em>{{ s.n }} {{ s.label }}</em></span>{% endfor %}</div>
